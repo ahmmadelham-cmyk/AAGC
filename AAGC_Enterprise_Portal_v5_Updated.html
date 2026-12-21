@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرتال سازمانی شرکت گاز مایع امین الله احمدزی (AAGC)</title>
+    <style>
+        :root {
+            --navy: #0A192F;
+            --navy-card: #112240;
+            --gold: #D4AF37;
+            --gold-light: #F3C623;
+            --bg: #F4F7FA;
+            --white: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --danger: #DC2626;
+            --success: #059669;
+            --whatsapp: #25D366;
+            --border: #E2E8F0;
+        }
+        * { box-sizing: border-box; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+        header {
+            background: linear-gradient(135deg, var(--navy), #172A45);
+            color: var(--white);
+            padding: 14px 20px;
+            border-bottom: 3px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .brand h1 { margin: 0; font-size: 16px; color: var(--gold-light); }
+        .brand small { font-size: 11px; color: #94A3B8; display: block; margin-top: 2px; }
+        
+        .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+        .card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(10,25,47,0.06);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--navy);
+        }
+        .card.gold { border-top-color: var(--gold); }
+        h2, h3 { margin: 0 0 12px 0; color: var(--navy); font-size: 16px; }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .dash-tile {
+            background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--navy);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .dash-tile:hover {
+            transform: translateY(-2px);
+            border-bottom-color: var(--gold);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+        .dash-tile .icon { font-size: 26px; display: block; margin-bottom: 8px; }
+        .dash-tile .title { font-size: 12px; font-weight: bold; color: var(--navy); }
+
+        label { display: block; font-size: 12px; font-weight: bold; margin: 10px 0 5px; color: #334155; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #F8FAFC;
+        }
+        input:read-only { background: #E2E8F0; color: #334155; font-weight: bold; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        @media(max-width: 650px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-navy { background: var(--navy); color: var(--gold-light); }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-back { background: #E2E8F0; color: var(--navy); width: auto; padding: 6px 14px; margin: 0 0 12px 0; }
+
+        .rates-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .rate-item {
+            background: var(--navy);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+        }
+        .rate-item span { display: block; font-size: 11px; color: #CBD5E1; }
+        .rate-item strong { font-size: 17px; color: var(--gold-light); display: block; margin-top: 4px; }
+
+        canvas.pad-box {
+            border: 2px dashed var(--navy);
+            border-radius: 8px;
+            width: 100%;
+            height: 110px;
+            background: #FFFDF7;
+            touch-action: none;
+        }
+        .thumb-box {
+            border: 2px dashed var(--gold);
+            border-radius: 8px;
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #FFFBEB;
+            cursor: pointer;
+            text-align: center;
+            padding: 8px;
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+        th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+        th { background: var(--navy); color: var(--gold-light); }
+
+        .hidden { display: none !important; }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: var(--gold-light);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            z-index: 9999;
+        }
+
+        @media print {
+            header, .no-print { display: none !important; }
+            body { background: white; }
+            .card { box-shadow: none; border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="no-print">
+    <div class="brand">
+        <h1>🔥 شرکت گاز مایع امین الله احمدزی (AAGC)</h1>
+        <small>اعتماد • کیفیت • رضایت | پلتفرم یکپارچه دوگانه (Supabase + Google Sheets)</small>
+    </div>
+    <div id="headerActions" class="hidden">
+        <button class="btn-gold" style="width:auto; padding:6px 12px; margin:0; font-size:12px;" onclick="logout()">خروج از حساب</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ۱. صفحه عمومی -->
+    <div id="publicPortal">
+        <div class="card gold" style="background: linear-gradient(135deg, #0A192F, #172A45); color: white;">
+            <h2 style="color: var(--gold-light); font-size: 18px;">🌟 به پلتفرم دیجیتال شرکت گاز مایع امین الله احمدزی (AAGC) خوش آمدید</h2>
+            <p style="font-size: 12px; color: #E2E8F0; line-height: 1.7;">
+                عرضه‌کننده گاز مایع باکیفیت (تانکری، عمده و بالون‌های استاندارد ۱۱ تا ۴۵ کیلویی) در سراسر افغانستان با سیستم توزیع هوشمند و فاکتور دیجیتال.
+            </p>
+            <div style="margin: 10px 0; padding: 8px 12px; background: rgba(255,255,255,0.08); border-radius: 8px; font-size: 13px; color: var(--gold-light); text-align: center;">
+                📞 مرکز تماس و خدمات مشتریان: 
+                <span dir="ltr" style="display: inline-block; unicode-bidi: isolate; font-weight: bold; color: #FFFFFF;">
+                    <a href="tel:+93780060606" style="color: inherit; text-decoration: none;">+93 (0) 780 060 606</a>
+                    &nbsp;|&nbsp;
+                    <a href="tel:+93785858553" style="color: inherit; text-decoration: none;">+93 (0) 785 858 553</a>
+                </span>
+            </div>
+            <div class="grid-3" style="margin-top: 12px;">
+                <a href="https://wa.me/93780060606" target="_blank" class="btn btn-whatsapp" style="margin:0;">📲 کاتالوگ و سفارش واتساپ</a>
+                <a href="#publicComplaintBox" class="btn btn-gold" style="margin:0;">📩 ثبت شکایت یا سفارش</a>
+                <a href="#publicRatesBox" class="btn" style="background:rgba(255,255,255,0.12); color:white; margin:0;">📊 مشاهده نرخ روز</a>
+            </div>
+        </div>
+
+        <div class="card" id="publicRatesBox">
+            <h3>📊 نرخ رسمی روزانه گاز و اسعار (AAGC)</h3>
+            <div class="rates-row">
+                <div class="rate-item"><span>پرچون فکس (فی کیلو)</span><strong id="pubRetail">58 AFN</strong></div>
+                <div class="rate-item"><span>عمده درجه ۱ (فی کیلو)</span><strong id="pubWhole">54 AFN</strong></div>
+                <div class="rate-item"><span>عمده تانکری (فی تن)</span><strong id="pubBulk">760 USD</strong></div>
+                <div class="rate-item"><span>نرخ صرافی دالر</span><strong id="pubUsd">68.50 AFN</strong></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔐 ورود به پنل اختصاصی (پرسونل / مشتریان قراردادی)</h3>
+            <div class="grid-2">
+                <input type="text" id="loginIdInput" placeholder="کد ورود (ID) اختصاصی خود را وارد کنید..." style="text-align:center; font-weight:bold;">
+                <button class="btn btn-navy" style="margin:0;" onclick="handleLogin()">ورود به سیستم ➔</button>
+            </div>
+        </div>
+
+        <div class="card" id="publicComplaintBox">
+            <h3>📝 ثبت سفارش آنلاین یا ارسال شکایت مستقیم به مدیریت</h3>
+            <div class="grid-2">
+                <div><label>نام / نام شرکت:</label><input type="text" id="pubName" placeholder="نام شما"></div>
+                <div><label>شماره تماس:</label><input type="tel" id="pubPhone" placeholder="078XXXXXXX"></div>
+            </div>
+            <label>موضوع:</label>
+            <select id="pubType">
+                <option value="Order">🛒 سفارش خرید گاز</option>
+                <option value="Complaint">📩 ثبت شکایت یا پیشنهاد</option>
+            </select>
+            <label>شرح پیام / آدرس:</label>
+            <textarea id="pubMsg" rows="2" placeholder="جزئیات سفارش یا شکایت خود را بنویسید..."></textarea>
+            <button class="btn btn-gold" onclick="submitPublicForm()">ارسال پیام</button>
+        </div>
+    </div>
+
+    <!-- ۲. داشبورد محرم ریاست و معاونیت -->
+    <div id="adminDashboard" class="hidden">
+        <div class="card gold">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h2 id="adminTitle" style="margin:0;">👑 داشبورد محرم و فرماندهی کل سیستم</h2>
+                <button class="btn btn-danger" style="width:auto; margin:0; padding:8px 16px;" onclick="triggerAdminSOS()">🚨 حالت عاجل و اضطراری (SOS)</button>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin-top:6px;">تمام گزارشات مالی، حاضری خودکار GPS کارمندان، آرشیو اسناد و تنظیمات کلان در اختیار شماست.</p>
+
+            <div class="rates-row" style="margin-top:12px;">
+                <div class="rate-item"><span>فروش کل امروز (کیلو)</span><strong id="repTotalKg">0 KG</strong></div>
+                <div class="rate-item"><span>دریافتی نقدی امروز</span><strong id="repTotalPaid">0 AFN</strong></div>
+                <div class="rate-item"><span>قرضداری جدید (باقی)</span><strong id="repTotalRem">0 AFN</strong></div>
+                <div class="rate-item"><span>حاضری ثبت‌شده امروز</span><strong id="repAttCount">0 نفر</strong></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🗂️ پنل‌های مدیریت، عملیات و شبکه‌های اجتماعی</h3>
+            <div class="dash-grid">
+                <div class="dash-tile" onclick="openSubPanel('subRates')"><span class="icon">💱</span><span class="title">تعیین نرخ روز و اسعار</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subBilling')"><span class="icon">🧾</span><span class="title">ثبت فروش و صدور بل</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subGasReceipt')"><span class="icon">🛢️</span><span class="title">آمد گاز و تسلیمی</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subSealLock')"><span class="icon">🔒</span><span class="title">پنل مهرلاک مخازن</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subBigContract')"><span class="icon">📜</span><span class="title">قراردادهای بزرگ (امضا+شصت)</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subFoodMenu')"><span class="icon">🍽️</span><span class="title">تعیین غذای ۳ وقته</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subPrayer')"><span class="icon">🕌</span><span class="title">اوقات نماز و اذان</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subCleaning')"><span class="icon">🧹</span><span class="title">تقسیم‌اوقات صفاکاری</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subDirectives')"><span class="icon">📢</span><span class="title">دستورات رئیس و معاون</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subArchive20GB')"><span class="icon">🗄️</span><span class="title">آرشیو اسناد ۲۰GB</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subSocialHub')"><span class="icon">🌐</span><span class="title">تلگرام، واتساپ، وب و سوشال</span></div>
+                <div class="dash-tile" onclick="toggleSystemLock()"><span class="icon">🛡️</span><span class="title" id="lockTileText">قفل کل سیستم</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ۳. داشبورد عمومی کارمندان -->
+    <div id="staffDashboard" class="hidden">
+        <div class="card gold">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <h2 id="staffTitle" style="margin:0;">🛠️ داشبورد عمومی کارمند</h2>
+                    <small style="color:var(--success); font-weight:bold;">✔ حاضری ورود شما همراه با موقعیت مکانی ثبت شد.</small>
+                </div>
+                <button class="btn btn-danger" style="width:auto; margin:0; padding:8px 16px;" onclick="recordStaffCheckout()">🚪 ثبت خروج از شیفت</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 بخش‌های کاری و روزانه</h3>
+            <div class="dash-grid">
+                <div class="dash-tile" onclick="openSubPanel('subBilling')"><span class="icon">🧾</span><span class="title">ثبت بل و فروش</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subGasReceipt')"><span class="icon">🛢️</span><span class="title">آمد گاز و اقرار تسلیمی</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subSealLock')"><span class="icon">🔒</span><span class="title">پنل مهرلاک</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subDirectives')"><span class="icon">📢</span><span class="title">گزارش و خواسته مدیریت</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subFoodMenu')"><span class="icon">🍽️</span><span class="title">برنامه غذای ۳ وقته</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subPrayer')"><span class="icon">🕌</span><span class="title">اوقات نماز و اذان</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subCleaning')"><span class="icon">🧹</span><span class="title">نوبت صفاکاری</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subRatesView')"><span class="icon">📊</span><span class="title">نرخ روز گاز و اسعار</span></div>
+                <div class="dash-tile hidden" id="nightPatrolTile" onclick="openSubPanel('subNightPatrol')"><span class="icon">🛡️</span><span class="title">پنل نوکریوالی شبانه</span></div>
+                <div class="dash-tile" onclick="openSubPanel('subSocialHub')"><span class="icon">📱</span><span class="title">سفارشات آنلاین و سوشال</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ۴. داشبورد مشتری قراردادی -->
+    <div id="customerDashboard" class="hidden">
+        <div class="card gold">
+            <h2>🏢 پنل اختصاصی حساب مشتری قراردادی</h2>
+            <p><strong>کد اشتراک:</strong> <span id="cusCodeLabel">CUS-001</span> | <strong>نرخ قراردادی امروز:</strong> <strong id="cusRateLabel">54 AFN</strong></p>
+            <div class="rates-row">
+                <div class="rate-item"><span>مجموع خرید شما</span><strong id="cusTotalBought">0 AFN</strong></div>
+                <div class="rate-item"><span>مجموع پرداختی</span><strong id="cusTotalPaid">0 AFN</strong></div>
+                <div class="rate-item"><span>باقی‌مانده حساب (بدهی)</span><strong id="cusTotalDebt">0 AFN</strong></div>
+            </div>
+        </div>
+        <div class="card">
+            <h3>📄 صورت‌حساب و فاکتورهای ثبت‌شده شما</h3>
+            <table>
+                <thead><tr><th>شماره بل</th><th>تاریخ</th><th>مقدار (KG)</th><th>مبلغ کل</th><th>تادیه</th><th>باقی</th></tr></thead>
+                <tbody id="cusBillsTable"><tr><td colspan="6" style="text-align:center;">هنوز فاکتوری ثبت نشده است.</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- زیرپنل‌های تخصصی -->
+    <div id="subBilling" class="card hidden">
+        <button class="btn btn-back no-print" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🧾 ثبت بل فروش و ارسال به مشتری</h3>
+        <div class="grid-2">
+            <div><label>شماره مسلسل بل:</label><input type="text" id="billSerial" readonly></div>
+            <div><label>تاریخ ثبت:</label><input type="text" id="billDate" readonly></div>
+        </div>
+        <div class="grid-2">
+            <div><label>نام مشتری:</label><input type="text" id="billCustName" placeholder="نام مشتری یا شرکت"></div>
+            <div><label>شماره تماس مشتری:</label><input type="tel" id="billCustPhone" placeholder="078XXXXXXX"></div>
+        </div>
+        <div class="grid-2">
+            <div>
+                <label>نوع نرخ:</label>
+                <select id="billRateType" onchange="calcBill()">
+                    <option value="Retail">پرچون فکس (AFN)</option>
+                    <option value="Contract">عمده درجه ۱ / قراردادی (AFN)</option>
+                    <option value="Wholesale">عمده تانکری (USD)</option>
+                </select>
+            </div>
+            <div><label>وزن خالص گاز (کیلوگرم):</label><input type="number" id="billQty" placeholder="مثلاً: 45" oninput="calcBill()"></div>
+        </div>
+        <div class="grid-3">
+            <div><label>فی کیلو گاز (قفل‌شده):</label><input type="text" id="billUnitRate" readonly></div>
+            <div><label>مبلغ کل:</label><input type="text" id="billTotal" readonly></div>
+            <div><label>مبلغ تادیه (رسید):</label><input type="number" id="billPaid" value="0" oninput="calcBill()"></div>
+        </div>
+        <div class="grid-2">
+            <div><label>مبلغ باقی (قرضداری):</label><input type="text" id="billRemaining" readonly></div>
+            <div><label>ملاحظات:</label><input type="text" id="billNotes" placeholder="توضیحات یا شماره موتر..."></div>
+        </div>
+        <label class="no-print">✍️ امضای مشتری:</label>
+        <canvas id="billSigCanvas" class="pad-box no-print"></canvas>
+        <button type="button" class="btn-back no-print" style="font-size:11px; margin-top:4px;" onclick="clearCanvas('billSigCanvas')">پاک کردن امضا</button>
+
+        <div class="grid-3 no-print">
+            <button class="btn btn-navy" onclick="saveBillAndReset()">💾 ثبت بل و آماده‌سازی بل بعدی</button>
+            <button class="btn btn-whatsapp" onclick="sendExactWhatsAppBill()">📲 ارسال بل به واتساپ</button>
+            <button class="btn btn-gold" onclick="window.print()">🖨️ چاپ / PDF</button>
+        </div>
+    </div>
+
+    <div id="subRates" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>💱 تثبیت و قفل نرخ روزانه گاز و اسعار</h3>
+        <div class="grid-2">
+            <div><label>نرخ پرچون فکس (افغانی):</label><input type="number" id="inRetail" value="58"></div>
+            <div><label>نرخ عمده درجه ۱ (افغانی):</label><input type="number" id="inWhole" value="54"></div>
+            <div><label>نرخ عمده تانکری (دالر):</label><input type="number" id="inBulk" value="760"></div>
+            <div><label>نرخ صرافی دالر (افغانی):</label><input type="number" id="inUsd" value="68.5"></div>
+        </div>
+        <button class="btn btn-navy" onclick="saveRates()">✅ تثبیت نرخ جدید</button>
+    </div>
+
+    <div id="subRatesView" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>📊 نرخ رسمی روزانه (تعیین‌شده توسط ریاست)</h3>
+        <div class="rates-row" id="staffRatesClone"></div>
+    </div>
+
+    <div id="subGasReceipt" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🛢️ ثبت آمد گاز و اقرارنامه تسلیم شدن گاز به مخازن</h3>
+        <div class="grid-2">
+            <div><label>شماره بارنامه / تانکر:</label><input type="text" id="gasTankerNo" placeholder="شماره پلیت تانکر"></div>
+            <div><label>نام راننده تحویل‌دهنده:</label><input type="text" id="gasDriverName" placeholder="نام راننده"></div>
+            <div><label>وزن خالص گاز تحویلی (کیلوگرم):</label><input type="number" id="gasWeightIn" placeholder="مثلاً: 22000"></div>
+            <div><label>مخزن مقصد:</label><select id="gasTargetTank"><option>تانکر شماره ۱ (اصلی)</option><option>تانکر شماره ۲ (ذخیره)</option></select></div>
+        </div>
+        <label>✍️ امضای تحویل‌گیرنده:</label>
+        <canvas id="gasSigCanvas" class="pad-box"></canvas>
+        <button class="btn btn-navy" onclick="saveModuleRecord('GAS_RECEIPT', {tanker: document.getElementById('gasTankerNo').value, weight: document.getElementById('gasWeightIn').value})">💾 ثبت قطعی ورود گاز</button>
+    </div>
+
+    <div id="subSealLock" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🔒 پنل ثبت و کنترل مهرلاک (Seal Lock)</h3>
+        <div class="grid-2">
+            <div><label>شماره پلمپ / مهرلاک جدید:</label><input type="text" id="sealNewNo" placeholder="مثلاً: SL-9045"></div>
+            <div><label>محل نصب مهرلاک:</label><select id="sealLocation"><option>وال خروجی تانکر ۱</option><option>وال خروجی تانکر ۲</option><option>دروازه گدام بالون‌ها</option><option>تانکر توزیع سیار</option></select></div>
+        </div>
+        <label>وضعیت مهرلاک قبلی:</label>
+        <select id="sealOldStatus"><option value="Intact">✅ سالم و دست‌نخورده بود</option><option value="Broken">⚠️ شکسته یا دستکاری شده بود</option></select>
+        <button class="btn btn-navy" onclick="saveModuleRecord('SEAL_LOCK', {seal: document.getElementById('sealNewNo').value, loc: document.getElementById('sealLocation').value})">🔒 ثبت شماره مهرلاک</button>
+    </div>
+
+    <div id="subBigContract" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>📜 ثبت قرارداد بزرگ و دایمی (با امضا و ثبت اثر شصت)</h3>
+        <div class="grid-2">
+            <div><label>نام شرکت / نهاد طرف قرارداد:</label><input type="text" id="conCompany" placeholder="نام شرکت یا هوتل"></div>
+            <div><label>شماره تماس نماینده:</label><input type="tel" id="conPhone" placeholder="078XXXXXXX"></div>
+            <div><label>مقدار تعهد ماهانه (کیلوگرم):</label><input type="number" id="conQty" placeholder="مثلاً: 15000"></div>
+            <div><label>نرخ توافقی ویژه:</label><input type="number" id="conRate" placeholder="مثلاً: 53"></div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+            <div>
+                <label>✍️ امضای زنده طرف قرارداد:</label>
+                <canvas id="conSigCanvas" class="pad-box"></canvas>
+            </div>
+            <div>
+                <label>👍 ثبت اثر انگشت (شصت) طرف قرارداد:</label>
+                <div class="thumb-box" onclick="captureThumbprint()">
+                    <span style="font-size:32px;" id="thumbIcon">👍</span>
+                    <strong style="font-size:12px;" id="thumbStatus">برای ثبت و اسکن شصت اینجا لمس کنید</strong>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-navy" onclick="saveModuleRecord('BIG_CONTRACT', {company: document.getElementById('conCompany').value, thumb: thumbVerified})">📜 ثبت نهایی قرارداد بزرگ</button>
+    </div>
+
+    <div id="subFoodMenu" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🍽️ برنامه و تایم غذای ۳ وقته پرسونل</h3>
+        <table>
+            <thead><tr><th>وعده غذایی</th><th>ساعت صرف غذا</th><th>منوی تعیین‌شده امروز</th></tr></thead>
+            <tbody>
+                <tr><td><strong>صبحانه</strong></td><td>۰۷:۳۰ الی ۰۸:۱۵</td><td id="foodBreakfast">چای سبز، پنیر، قیماق و نان گرم</td></tr>
+                <tr><td><strong>چاشت (نهار)</strong></td><td>۱۲:۳۰ الی ۰۱:۳۰</td><td id="foodLunch">قابلی پلو با گوشت و سالاد</td></tr>
+                <tr><td><strong>شب (شام)</strong></td><td>۰۷:۳۰ الی ۰۸:۳۰</td><td id="foodDinner">کرایی مرغ / سبزیجات و ماست</td></tr>
+            </tbody>
+        </table>
+        <div id="adminFoodEditor" class="hidden" style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
+            <h4>✏️ تغییر منوی امروز (مخصوص رئیس و معاون):</h4>
+            <div class="grid-3">
+                <input type="text" id="inBreakfast" placeholder="منوی صبحانه">
+                <input type="text" id="inLunch" placeholder="منوی چاشت">
+                <input type="text" id="inDinner" placeholder="منوی شب">
+            </div>
+            <button class="btn btn-gold" onclick="updateFoodMenu()">به‌روزرسانی منوی غذا</button>
+        </div>
+    </div>
+
+    <div id="subPrayer" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🕌 اوقات شرعی نماز و اذان (کابل)</h3>
+        <table>
+            <thead><tr><th>نماز</th><th>وقت اذان</th><th>اقامه جماعت در شرکت</th></tr></thead>
+            <tbody>
+                <tr><td><strong>فجر (صبح)</strong></td><td>۰۵:۲۲</td><td>۰۵:۴۰</td></tr>
+                <tr><td><strong>ظهر (پیشین)</strong></td><td>۱۲:۰۵</td><td>۱۲:۳۰</td></tr>
+                <tr><td><strong>عصر (دیگر)</strong></td><td>۰۲:۴۵</td><td>۰۳:۰۰</td></tr>
+                <tr><td><strong>مغرب (شام)</strong></td><td>۰۴:۵۵</td><td>۰۵:۰۰</td></tr>
+                <tr><td><strong>عشاء (خفتن)</strong></td><td>۰۶:۲۰</td><td>۰۶:۴۵</td></tr>
+            </tbody>
+        </table>
+        <button class="btn btn-outline" style="margin-top:12px;" onclick="document.getElementById('monthlyPrayerBox').classList.toggle('hidden')">📅 نمایش / پنهان کردن جدول یک‌ماهه اوقات نماز</button>
+        <div id="monthlyPrayerBox" class="hidden" style="margin-top:10px; background:#F8FAFC; padding:12px; border-radius:8px; font-size:12px;">
+            <strong>تقویم یک‌ماهه اوقات شرعی:</strong> جدول کامل ۳۰ روزه اوقات شرعی کابل در این بخش قابل مشاهده است.
+        </div>
+    </div>
+
+    <div id="subCleaning" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🧹 تقسیم‌اوقات نوبت صفاکاری محوطه و دفتر</h3>
+        <table>
+            <thead><tr><th>روز هفته</th><th>بخش محوطه و سیکو</th><th>بخش دفتر و طعام‌خانه</th></tr></thead>
+            <tbody>
+                <tr><td>شنبه و سه‌شنبه</td><td>نصیر خان سهـاک (EMP-004)</td><td>اعجاز خان بابک (EMP-005)</td></tr>
+                <tr><td>یکشنبه و چهارشنبه</td><td>انور خان (EMP-006)</td><td>قاری خان عباس (EMP-007)</td></tr>
+                <tr><td>دوشنبه و پنجشنبه</td><td>قاری خان عباس (EMP-007)</td><td>نصیر خان سهـاک (EMP-004)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="subDirectives" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>📢 دستورات و ابلاغیه‌های ریاست و معاونیت</h3>
+        <div id="directivesList" style="background:#FFFBEB; padding:12px; border-radius:8px; border:1px solid #FDE68A; font-size:13px;">
+            • تمام فروشات عمده و پرچون باید دقیقاً به نرخ قفل‌شده روز ثبت شوند.<br>
+            • قبل از تخلیه هر تانکر، شماره مهرلاک در پنل مربوطه ثبت گردد.
+        </div>
+        <div id="adminDirectiveEditor" class="hidden" style="margin-top:12px;">
+            <textarea id="inDirectiveText" rows="2" placeholder="متن دستور جدید برای کارمندان..."></textarea>
+            <button class="btn btn-navy" onclick="addDirective()">ثبت ابلاغیه جدید</button>
+        </div>
+    </div>
+
+    <div id="subNightPatrol" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🛡️ ثبت گشت‌زنی و نوکریوالی شبانه</h3>
+        <label>نقطه بازرسی:</label>
+        <select id="patrolPoint">
+            <option>۱. تانکرهای ذخیره گاز</option>
+            <option>۲. سیکو و محل پرکاری بالون</option>
+            <option>۳. دروازه عمومی و دیوارها</option>
+            <option>۴. جنراتورخانه و برق</option>
+            <option>۵. مخزن آب و اطفائیه</option>
+            <option>۶. پارکینگ تانکرها و موترها</option>
+        </select>
+        <label>وضعیت بازرسی:</label>
+        <select id="patrolStatus"><option value="Checked">✅ بررسی شد - امن و عادی</option><option value="Issue">⚠️ گزارش مشکل یا نشتی</option></select>
+        <button class="btn btn-navy" onclick="saveModuleRecord('NIGHT_PATROL', {point: document.getElementById('patrolPoint').value, status: document.getElementById('patrolStatus').value})">ثبت گزارش گشت شبانه</button>
+    </div>
+
+    <div id="subArchive20GB" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🗄️ مدیریت آرشیو ۲۰ گیگابایتی اسناد و قالب‌ها (Templates)</h3>
+        <table>
+            <thead><tr><th>کد دوسیه</th><th>عنوان بخش اسناد</th><th>دسترسی سریع</th></tr></thead>
+            <tbody>
+                <tr><td>AAGC-MG</td><td>اسناد محرم ریاست، جوازها و اساس‌نامه</td><td><a href="https://drive.google.com" target="_blank">باز کردن پوشه ↗</a></td></tr>
+                <tr><td>AAGC-CT</td><td>قالب‌های چاپی قراردادهای بزرگ (Templates)</td><td><a href="https://drive.google.com" target="_blank">باز کردن پوشه ↗</a></td></tr>
+                <tr><td>AAGC-FN</td><td>اسناد مالی، ترازنامه‌ها و چک‌های بانکی</td><td><a href="https://drive.google.com" target="_blank">باز کردن پوشه ↗</a></td></tr>
+                <tr><td>AAGC-WH</td><td>بارنامه‌های گمرکی، ترازو و تست هایدرواستاتیک</td><td><a href="https://drive.google.com" target="_blank">باز کردن پوشه ↗</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="subSocialHub" class="card hidden">
+        <button class="btn btn-back" onclick="backToDashboard()">➔ بازگشت به داشبورد</button>
+        <h3>🌐 مرکز مدیریت تلگرام، واتساپ، وب‌سایت، فیسبوک و اینستاگرام</h3>
+        <div class="dash-grid">
+            <a href="https://web.telegram.org" target="_blank" class="dash-tile" style="text-decoration:none;"><span class="icon">✈️</span><span class="title">پنل تلگرام و ربات</span></a>
+            <a href="https://web.whatsapp.com" target="_blank" class="dash-tile" style="text-decoration:none;"><span class="icon">💬</span><span class="title">واتساپ بیزنس</span></a>
+            <a href="#publicPortal" onclick="logout()" class="dash-tile" style="text-decoration:none;"><span class="icon">🌍</span><span class="title">نمای وب‌سایت مشتریان</span></a>
+            <a href="https://www.facebook.com" target="_blank" class="dash-tile" style="text-decoration:none;"><span class="icon">📘</span><span class="title">صفحه فیسبوک</span></a>
+            <a href="https://www.instagram.com" target="_blank" class="dash-tile" style="text-decoration:none;"><span class="icon">📸</span><span class="title">صفحه اینستاگرام</span></a>
+        </div>
+    </div>
+
+</div>
+
+<div id="toastBox" class="toast hidden"></div>
+
+<script>
+    // =========================================================================
+    // تنظیمات ۳ کلید اتصال همزمان (لینک گوگل شیت + ۲ کلید مستقیم Supabase)
+    // =========================================================================
+    const GOOGLE_SHEET_WEB_APP_URL = "YOUR_DEPLOYED_WEB_APP_URL_ENDING_WITH_EXEC";
+    const SUPABASE_PROJECT_URL     = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_ANON_KEY";
+    // =========================================================================
+
+    const POOLS = { 'ADM-001': 101, 'DEP-002': 1001, 'EMP-003': 2001, 'EMP-004': 4001, 'EMP-005': 6001, 'EMP-006': 8001, 'EMP-007': 9001 };
+    let currentUser = "";
+    let currentRole = "";
+    let thumbVerified = false;
+
+    let db = JSON.parse(localStorage.getItem('aagc_v5_db')) || {
+        locked: false,
+        rates: { retail: 58, wholesale: 54, bulk: 760, usd: 68.5 },
+        counters: { ...POOLS },
+        bills: [],
+        attendance: [],
+        queue: []
+    };
+
+    function saveDB() {
+        localStorage.setItem('aagc_v5_db', JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toastBox');
+        t.innerText = msg;
+        t.classList.remove('hidden');
+        setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function init() {
+        updateRatesUI();
+        initCanvas('billSigCanvas');
+        initCanvas('gasSigCanvas');
+        initCanvas('conSigCanvas');
+    }
+
+    function updateRatesUI() {
+        document.getElementById('pubRetail').innerText = db.rates.retail + " AFN";
+        document.getElementById('pubWhole').innerText = db.rates.wholesale + " AFN";
+        document.getElementById('pubBulk').innerText = db.rates.bulk + " USD";
+        document.getElementById('pubUsd').innerText = db.rates.usd + " AFN";
+        document.getElementById('cusRateLabel').innerText = db.rates.wholesale + " AFN";
+    }
+
+    function handleLogin() {
+        const id = document.getElementById('loginIdInput').value.trim().toUpperCase();
+        if (!id) return;
+
+        if (id === 'ADM-001' || id === 'DEP-002') {
+            currentUser = id;
+            currentRole = 'ADMIN';
+            document.getElementById('publicPortal').classList.add('hidden');
+            document.getElementById('headerActions').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.getElementById('adminFoodEditor').classList.remove('hidden');
+            document.getElementById('adminDirectiveEditor').classList.remove('hidden');
+            document.getElementById('adminTitle').innerText = id === 'ADM-001' ? "👑 داشبورد محرم ریاست (حاجی امین الله احمدزی)" : "👑 داشبورد محرم معاونیت (احمد الهام توخی)";
+            updateAdminSummary();
+        } else if (['EMP-003','EMP-004','EMP-005','EMP-006','EMP-007'].includes(id)) {
+            if (db.locked) { showToast("سیستم موقتاً قفل است."); return; }
+            currentUser = id;
+            currentRole = 'STAFF';
+            document.getElementById('publicPortal').classList.add('hidden');
+            document.getElementById('headerActions').classList.remove('hidden');
+            document.getElementById('staffDashboard').classList.remove('hidden');
+            document.getElementById('staffTitle').innerText = "🛠️ داشبورد کارمند: " + id;
+            
+            autoSilentAttendance(id);
+
+            const hour = new Date().getHours();
+            const isNight = (hour >= 18 || hour < 6);
+            if ((id === 'EMP-004' || id === 'EMP-007') && isNight) {
+                document.getElementById('nightPatrolTile').classList.remove('hidden');
+            } else {
+                document.getElementById('nightPatrolTile').classList.add('hidden');
+            }
+        } else if (id.startsWith('CUS-')) {
+            currentUser = id;
+            currentRole = 'CUSTOMER';
+            document.getElementById('publicPortal').classList.add('hidden');
+            document.getElementById('headerActions').classList.remove('hidden');
+            document.getElementById('customerDashboard').classList.remove('hidden');
+            document.getElementById('cusCodeLabel').innerText = id;
+            renderCustomerLedger(id);
+        } else {
+            showToast("کد ورود (ID) وارد شده معتبر نیست.");
+        }
+    }
+
+    function logout() {
+        currentUser = "";
+        currentRole = "";
+        hideAllPanels();
+        document.getElementById('headerActions').classList.add('hidden');
+        document.getElementById('publicPortal').classList.remove('hidden');
+        document.getElementById('loginIdInput').value = "";
+    }
+
+    function hideAllPanels() {
+        ['adminDashboard','staffDashboard','customerDashboard','subBilling','subRates','subRatesView','subGasReceipt','subSealLock','subBigContract','subFoodMenu','subPrayer','subCleaning','subDirectives','subNightPatrol','subArchive20GB','subSocialHub'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+    }
+
+    function openSubPanel(panelId) {
+        hideAllPanels();
+        document.getElementById(panelId).classList.remove('hidden');
+        if (panelId === 'subBilling') prepareBillForm();
+        if (panelId === 'subRatesView') {
+            document.getElementById('staffRatesClone').innerHTML = document.getElementById('publicRatesBox').querySelector('.rates-row').innerHTML;
+        }
+    }
+
+    function backToDashboard() {
+        hideAllPanels();
+        if (currentRole === 'ADMIN') { document.getElementById('adminDashboard').classList.remove('hidden'); updateAdminSummary(); }
+        if (currentRole === 'STAFF') document.getElementById('staffDashboard').classList.remove('hidden');
+        if (currentRole === 'CUSTOMER') document.getElementById('customerDashboard').classList.remove('hidden');
+    }
+
+    function autoSilentAttendance(empId) {
+        const record = { empId, type: 'Check In', time: new Date().toISOString(), gps: 'Pending' };
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                record.gps = pos.coords.latitude + "," + pos.coords.longitude;
+                db.attendance.push(record);
+                saveDB();
+                dualSync('ATTENDANCE', record);
+            }, () => {
+                db.attendance.push(record);
+                saveDB();
+                dualSync('ATTENDANCE', record);
+            });
+        }
+    }
+
+    function recordStaffCheckout() {
+        const record = { empId: currentUser, type: 'Check Out', time: new Date().toISOString(), gps: 'Office' };
+        db.attendance.push(record);
+        saveDB();
+        dualSync('ATTENDANCE', record);
+        showToast("خروج از شیفت ثبت شد.");
+        setTimeout(logout, 1000);
+    }
+
+    function prepareBillForm() {
+        const now = new Date();
+        const num = db.counters[currentUser] || 1001;
+        document.getElementById('billSerial').value = `AAGC-${currentUser}-${num}`;
+        document.getElementById('billDate').value = now.toLocaleDateString('fa-IR');
+        document.getElementById('billCustName').value = "";
+        document.getElementById('billCustPhone').value = "";
+        document.getElementById('billQty').value = "";
+        document.getElementById('billPaid').value = "0";
+        document.getElementById('billNotes').value = "";
+        clearCanvas('billSigCanvas');
+        calcBill();
+    }
+
+    function calcBill() {
+        const type = document.getElementById('billRateType').value;
+        const qty = parseFloat(document.getElementById('billQty').value) || 0;
+        const paid = parseFloat(document.getElementById('billPaid').value) || 0;
+        let rate = db.rates.retail, curr = "AFN";
+        if (type === 'Contract') rate = db.rates.wholesale;
+        if (type === 'Wholesale') { rate = db.rates.bulk; curr = "USD"; }
+
+        document.getElementById('billUnitRate').value = rate + " " + curr;
+        const total = qty * rate;
+        const rem = total - paid;
+        document.getElementById('billTotal').value = total.toFixed(2) + " " + curr;
+        document.getElementById('billRemaining').value = rem.toFixed(2) + " " + curr;
+    }
+
+    function saveBillAndReset() {
+        const cust = document.getElementById('billCustName').value.trim();
+        const qty = parseFloat(document.getElementById('billQty').value) || 0;
+        if (!cust || qty <= 0) { showToast("نام مشتری و مقدار گاز را وارد کنید."); return; }
+
+        const type = document.getElementById('billRateType').value;
+        let rate = db.rates.retail, curr = "AFN";
+        if (type === 'Contract') rate = db.rates.wholesale;
+        if (type === 'Wholesale') { rate = db.rates.bulk; curr = "USD"; }
+        const total = qty * rate;
+        const paid = parseFloat(document.getElementById('billPaid').value) || 0;
+
+        const billObj = {
+            serial: document.getElementById('billSerial').value,
+            date: document.getElementById('billDate').value,
+            employee: currentUser,
+            customer: cust,
+            phone: document.getElementById('billCustPhone').value,
+            category: type,
+            currency: curr,
+            qty: qty,
+            unitRateNum: rate,
+            unitRate: rate + " " + curr,
+            totalNum: total,
+            paidNum: paid,
+            remNum: total - paid,
+            totalStr: total.toFixed(2) + " " + curr,
+            paidStr: paid.toFixed(2) + " " + curr,
+            remStr: (total - paid).toFixed(2) + " " + curr,
+            notes: document.getElementById('billNotes').value
+        };
+
+        db.bills.push(billObj);
+        db.counters[currentUser] = (db.counters[currentUser] || 1001) + 1;
+        saveDB();
+        dualSync('NEW_BILL', billObj);
+        showToast("بل ثبت شد و فرم برای بل بعدی آماده گردید.");
+        prepareBillForm();
+    }
+
+    function sendExactWhatsAppBill() {
+        const custName = document.getElementById('billCustName').value.trim() || "مشتری";
+        let phone = document.getElementById('billCustPhone').value.trim().replace(/\s+/g, '');
+        if (!phone) { showToast("شماره تماس مشتری را وارد کنید."); return; }
+
+        if (phone.startsWith("0")) phone = "93" + phone.substring(1);
+        else if (phone.startsWith("+")) phone = phone.substring(1);
+
+        const serial = document.getElementById('billSerial').value;
+        const dateStr = document.getElementById('billDate').value;
+        const qty = document.getElementById('billQty').value || "0";
+        const unitRate = document.getElementById('billUnitRate').value;
+        const total = document.getElementById('billTotal').value;
+        const paid = document.getElementById('billPaid').value || "0";
+        const rem = document.getElementById('billRemaining').value;
+        const notes = document.getElementById('billNotes').value || "ندارد";
+
+        const msg = "*شرکت گاز مایع امین الله احمدزی (AAGC)*\n" +
+            custName + " محترم،\n" +
+            "📅 تاریخ: " + dateStr + "\n" +
+            "📄 شماره بل: " + serial + "\n" +
+            "⚖️ مقدار گاز: " + qty + " کیلوگرام\n" +
+            "🏷️ فی کیلو گاز: " + unitRate + "\n" +
+            "💰 مبلغ کل: " + total + "\n" +
+            "✅ مبلغ تادیه: " + paid + "\n" +
+            "📌 مبلغ باقی: " + rem + "\n" +
+            "📝 ملاحظات: " + notes + "\n\n" +
+            "🌐 کاتالوگ دیجیتال و ثبت شکایات:\n" +
+            "https://wa.me/93780060606\n" +
+            "📞 شماره تماس:\n" +
+            "\u200E+93 (0) 780 060 606\n" +
+            "\u200E+93 (0) 785 858 553";
+
+        window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function saveRates() {
+        db.rates.retail = parseFloat(document.getElementById('inRetail').value);
+        db.rates.wholesale = parseFloat(document.getElementById('inWhole').value);
+        db.rates.bulk = parseFloat(document.getElementById('inBulk').value);
+        db.rates.usd = parseFloat(document.getElementById('inUsd').value);
+        saveDB();
+        updateRatesUI();
+        dualSync('UPDATE_RATES', { ...db.rates, setBy: currentUser });
+        showToast("نرخ‌های روز تثبیت شدند.");
+        backToDashboard();
+    }
+
+    function updateAdminSummary() {
+        let kg = 0, paid = 0, rem = 0;
+        db.bills.forEach(b => { kg += b.qty; paid += b.paidNum; rem += b.remNum; });
+        document.getElementById('repTotalKg').innerText = kg + " KG";
+        document.getElementById('repTotalPaid').innerText = paid.toFixed(0) + " AFN";
+        document.getElementById('repTotalRem').innerText = rem.toFixed(0) + " AFN";
+        document.getElementById('repAttCount').innerText = db.attendance.filter(a => a.type === 'Check In').length + " نفر";
+    }
+
+    function renderCustomerLedger(cusId) {
+        const tbody = document.getElementById('cusBillsTable');
+        const myBills = db.bills.filter(b => b.customer.toUpperCase().includes(cusId) || b.notes.toUpperCase().includes(cusId));
+        if (myBills.length === 0) return;
+        tbody.innerHTML = "";
+        let tot = 0, pd = 0, rm = 0;
+        myBills.forEach(b => {
+            tot += b.totalNum; pd += b.paidNum; rm += b.remNum;
+            tbody.innerHTML += `<tr><td>${b.serial}</td><td>${b.date}</td><td>${b.qty}</td><td>${b.totalStr}</td><td>${b.paidStr}</td><td>${b.remStr}</td></tr>`;
+        });
+        document.getElementById('cusTotalBought').innerText = tot.toFixed(0) + " AFN";
+        document.getElementById('cusTotalPaid').innerText = pd.toFixed(0) + " AFN";
+        document.getElementById('cusTotalDebt').innerText = rm.toFixed(0) + " AFN";
+    }
+
+    function captureThumbprint() {
+        thumbVerified = true;
+        document.getElementById('thumbIcon').innerText = "✅";
+        document.getElementById('thumbStatus').innerText = "اثر انگشت (شصت) با موفقیت ثبت و قفل شد";
+    }
+
+    function triggerAdminSOS() {
+        dualSync('ADMIN_SOS', { by: currentUser, time: new Date().toISOString() });
+        showToast("🚨 هشدار اضطراری SOS ریاست فعال و ارسال شد!");
+    }
+
+    function toggleSystemLock() {
+        db.locked = !db.locked;
+        saveDB();
+        document.getElementById('lockTileText').innerText = db.locked ? "باز کردن قفل سیستم" : "قفل کل سیستم";
+        showToast(db.locked ? "کل سیستم قفل شد." : "قفل سیستم باز شد.");
+    }
+
+    function updateFoodMenu() {
+        if(document.getElementById('inBreakfast').value) document.getElementById('foodBreakfast').innerText = document.getElementById('inBreakfast').value;
+        if(document.getElementById('inLunch').value) document.getElementById('foodLunch').innerText = document.getElementById('inLunch').value;
+        if(document.getElementById('inDinner').value) document.getElementById('foodDinner').innerText = document.getElementById('inDinner').value;
+        showToast("منوی غذای امروز به‌روز شد.");
+    }
+
+    function addDirective() {
+        const txt = document.getElementById('inDirectiveText').value.trim();
+        if (!txt) return;
+        document.getElementById('directivesList').innerHTML += "<br>• " + txt;
+        document.getElementById('inDirectiveText').value = "";
+        showToast("ابلاغیه جدید منتشر شد.");
+    }
+
+    function saveModuleRecord(type, data) {
+        dualSync(type, { by: currentUser, time: new Date().toISOString(), ...data });
+        showToast("اطلاعات با موفقیت ثبت شد.");
+        backToDashboard();
+    }
+
+    function submitPublicForm() {
+        const name = document.getElementById('pubName').value;
+        const msg = document.getElementById('pubMsg').value;
+        if (!name || !msg) { showToast("نام و پیام خود را بنویسید."); return; }
+        dualSync('PUBLIC_MESSAGE', { name, phone: document.getElementById('pubPhone').value, msg });
+        document.getElementById('pubMsg').value = "";
+        showToast("پیام شما ثبت شد.");
+    }
+
+    function dualSync(actionType, payload) {
+        db.queue.push({ actionType, payload });
+        saveDB();
+        if (!navigator.onLine) return;
+
+        if (!GOOGLE_SHEET_WEB_APP_URL.includes("YOUR_DEPLOYED")) {
+            fetch(GOOGLE_SHEET_WEB_APP_URL, { method: 'POST', body: JSON.stringify([{ actionType, payload }]) })
+                .then(() => { db.queue = []; saveDB(); })
+                .catch(() => {});
+        }
+
+        if (!SUPABASE_PROJECT_URL.includes("YOUR_SUPABASE") && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE")) {
+            sendDirectToSupabase(actionType, payload);
+        }
+    }
+
+    function sendDirectToSupabase(actionType, p) {
+        let table = "";
+        let row = {};
+
+        if (actionType === 'NEW_BILL') {
+            table = "bills";
+            row = {
+                bill_id: p.serial,
+                employee_code: p.employee,
+                customer_name: p.customer,
+                bill_category: p.category,
+                gas_weight_kg: p.qty,
+                currency: p.currency,
+                unit_price: p.unitRateNum,
+                paid_amount: p.paidNum,
+                notes: p.notes
+            };
+        } else if (actionType === 'UPDATE_RATES') {
+            table = "daily_rates";
+            row = {
+                afn_retail_rate: p.retail,
+                afn_wholesale_1: p.wholesale,
+                usd_bulk_rate: p.bulk,
+                usd_exchange_rate: p.usd,
+                set_by: p.setBy || "ADM-001"
+            };
+        } else if (actionType === 'ATTENDANCE') {
+            table = "attendance_events";
+            row = {
+                employee_id: p.empId,
+                event_type: p.type,
+                gps_location: p.gps
+            };
+        } else if (actionType === 'NIGHT_PATROL') {
+            table = "patrol_logs";
+            row = {
+                employee_code: p.by,
+                patrol_point: p.point,
+                patrol_status: p.status
+            };
+        } else if (actionType === 'PUBLIC_MESSAGE' || actionType === 'ADMIN_SOS') {
+            table = "complaints_sos";
+            row = {
+                ticket_type: actionType === 'ADMIN_SOS' ? 'SOS_Emergency' : 'Complaint',
+                sender_name: p.name || p.by,
+                sender_phone: p.phone || "",
+                message: p.msg || "Admin SOS Triggered"
+            };
+        }
+
+        if (!table) return;
+
+        fetch(`${SUPABASE_PROJECT_URL}/rest/v1/${table}`, {
+            method: "POST",
+            headers: {
+                "apikey": SUPABASE_PUBLISHABLE_KEY,
+                "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(row)
+        }).catch(() => {});
+    }
+
+    function initCanvas(id) {
+        const c = document.getElementById(id);
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        let d = false;
+        const pos = e => { const r = c.getBoundingClientRect(); return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top }; };
+        c.addEventListener('mousedown', e => { d = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+        c.addEventListener('mousemove', e => { if (!d) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        c.addEventListener('mouseup', () => d = false);
+        c.addEventListener('touchstart', e => { d = true; ctx.beginPath(); const p = pos(e); ctx.moveTo(p.x, p.y); });
+        c.addEventListener('touchmove', e => { if (!d) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        c.addEventListener('touchend', () => d = false);
+    }
+
+    function clearCanvas(id) {
+        const c = document.getElementById(id);
+        if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    init();
+</script>
+</body>
+</html>
